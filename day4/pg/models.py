@@ -5,3 +5,4 @@ class Invoice(BaseModel):
     amount: float
     vendor_name: str
     status: str
+    approval: str = "FINANCE_REVIEW"

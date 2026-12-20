@@ -33,3 +33,17 @@ def read_invoices():
     except Exception as e:
         print(f"Error occurred while reading invoices: {e}")
         return []
+
+def create_invoice(invoice):
+    try:
+        with conn.cursor() as cursor:
+            cursor.execute(
+                "INSERT INTO invoices (invoice_id, vendor, amount, status, approval) VALUES (%s, %s, %s, %s, %s)",
+                (invoice.invoice_id, invoice.vendor_name, invoice.amount, invoice.status, invoice.approval)
+            )
+            conn.commit()
+            print(f"Invoice {invoice.invoice_id} created successfully.")
+            return invoice
+    except Exception as e:
+        print(f"Error occurred while creating invoice: {e}")
+        return None

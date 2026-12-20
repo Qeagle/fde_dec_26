@@ -31,3 +31,10 @@ def get_all_invoices():
         print(f"Error occurred while fetching all invoices: {e}")
         return []
 
+def create_invoice(invoice: Invoice):
+    try:
+        # repository already returns the Invoice object (or None on failure)
+        return repository.create_invoice(invoice)
+    except Exception as e:
+        print(f"Error occurred while creating invoice: {e}")
+        return None
