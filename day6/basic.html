@@ -1,0 +1,93 @@
+<!-- Write the first html script -->
+<!Doctype html>
+<html>
+    <!-- Head is a section where you can include metadata, title, and other information about the document -->
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Babu's Home Page</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f0f0f0;
+                margin: 0;
+                padding: 20px;
+            }
+            h1 {
+                color: #333333;
+            }
+            h2 {
+                color: #555555;
+            }
+        </style>
+    </head>
+    <!-- Body is the main content area of the HTML document -->
+    <body>
+        <h1>Invoice Section</h1>
+        <p>A placeholder for adding new invoices.</p>
+        <div>
+            <h2>Add a New Invoice using the form below:</h2>
+        </div>
+        <section id="invoice-form">
+            <form id="invoice-form" action="/submit-invoice" method="POST">
+                <div>
+                    <label for="invoice-number">Invoice Number:</label>
+                    <input type="text" id="invoice-id" name="invoice-number" required>
+                </div>
+                <div>       
+                    <label for="invoice-amount">Invoice Amount:</label>
+                    <input type="number" id="invoice-amount" name="invoice-amount" required>
+                </div>
+                <div>
+                    <label for="vendor_name">Vendor Name:</label>
+                    <input type="text" id="vendor_name" name="vendor_name" required>
+                </div>
+                <div>
+                    <label for="status">Status:</label>
+                    <select id="status" name="status" required>
+                        <option value="">Select Status</option>
+                        <option value="paid">Paid</option>
+                        <option value="unpaid">Unpaid</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="submit">Submit Invoice</button>
+                </div>
+            </form>
+        </section>
+        <section id="invoice-list">
+            <h2>Invoice List</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Invoice Number</th>
+                        <th>Amount</th>
+                        <th>Vendor Name</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="invoice-table-body">
+                   <tr>
+                        <td>INV001</td>
+                        <td>$1000</td>
+                        <td>Vendor A</td>
+                        <td>Paid</td>
+                    </tr>
+                    <tr>
+                        <td>INV002</td>
+                        <td>$500</td>
+                        <td>Vendor B</td>
+                        <td>Unpaid</td>
+                    </tr>
+                    <tr>
+                        <td>INV003</td>
+                        <td>$750</td>
+                        <td>Vendor C</td>
+                        <td>Pending</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </body>
+</html>
